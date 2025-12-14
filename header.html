@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Header - المنزل الراقي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{ overflow-x:hidden; }
+
+header{
+    background:linear-gradient(135deg,#3a2a1a,#1f1a14);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#d9b88f;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#f5efe6;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.contact-btn{
+    background:#d9b88f;
+    color:#1f1a14 !important;
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+/* ====== زر البرجر الحقيقي ====== */
+.menu-btn{
+    width:30px;
+    height:22px;
+    display:none;
+    flex-direction:column;
+    justify-content:space-between;
+    cursor:pointer;
+}
+
+.menu-btn span{
+    height:3px;
+    background:#d9b88f;
+    border-radius:5px;
+    transition:0.4s;
+}
+
+/* ====== أنيميشن التحويل إلى X ====== */
+.menu-btn.active span:nth-child(1){
+    transform:rotate(45deg) translate(5px,5px);
+}
+
+.menu-btn.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-btn.active span:nth-child(3){
+    transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ====== Overlay ====== */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s;
+    z-index:998;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ====== Mobile ====== */
+@media(max-width:768px){
+    .menu-btn{ display:flex; }
+
+    .nav-links{
+        position:fixed;
+        top:0;
+        right:-280px;
+        width:280px;
+        height:100vh;
+        background:#1f1a14;
+        flex-direction:column;
+        padding:90px 25px;
+        gap:20px;
+        transition:0.4s;
+        z-index:999;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<header>
+    <div class="navbar">
+        <div class="logo">المنزل الراقي</div>
+
+        <div class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="nav-links" id="navMenu">
+            <a href="index.html">الرئيسية</a>
+            <a href="#">المنتجات</a>
+            <a href="#">العروض</a>
+            <a href="#">من نحن</a>
+            <a href="contact.html" class="contact-btn">اتصل بنا</a>
+        </nav>
+    </div>
+</header>
+
+<script>
+function toggleMenu(){
+    document.getElementById('navMenu').classList.toggle('active');
+    document.getElementById('overlay').classList.toggle('active');
+    document.getElementById('menuBtn').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
